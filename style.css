@@ -1,0 +1,252 @@
+/* Global layout */
+body {
+  background: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+:root{
+  --accent: #2563eb;
+  --accent-2: #0ea5e9;
+  --muted: #6b7280;
+  --card: #ffffff;
+}
+.navbar{
+  /* sticky full-width navbar at the very top */
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  width: 100%;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.98), rgba(255,255,255,0.95));
+  backdrop-filter: blur(6px) saturate(110%);
+  -webkit-backdrop-filter: blur(6px) saturate(110%);
+  border-radius: 0;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.06);
+  border-bottom: 1px solid rgba(15,23,42,0.04);
+  transition: box-shadow .18s ease, background .18s ease;
+}
+
+.navbar .brand{
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 0.6px;
+  text-decoration: none;
+  padding: 6px 8px;
+  display: inline-block;
+  background: linear-gradient(90deg, rgba(37,99,235,0.08), rgba(14,165,233,0.04));
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.nav-links{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.nav-links a{
+  color: #0f172a;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: background .14s ease, color .14s ease, transform .14s ease;
+}
+
+.nav-links a:hover{
+  background: linear-gradient(90deg, rgba(37,99,235,0.12), rgba(14,165,233,0.06));
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ensure search container doesn't sit too close to the sticky navbar */
+.navbar + .search-container{ margin-top: 20px; }
+
+/* compact mobile layout */
+@media (max-width: 700px){
+    .nav-links{ display: none; }
+    .navbar{ justify-content: center; padding: 10px 12px; }
+    .navbar .brand{ margin-right: auto; }
+}
+
+/* Search input */
+.search-container{
+    max-width: 1100px;
+    margin: 0 auto 26px auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+}
+.search-container .search-box{
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border-radius: 999px;
+    padding: 6px;
+    box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+    border: 1px solid rgba(15,23,42,0.04);
+    width: 100%;
+    max-width: 760px;
+}
+.search-container input{
+    flex: 1;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 999px;
+    font-size: 15px;
+    outline: none;
+    color: #0f172a;
+    background: transparent;
+}
+.search-container input::placeholder{ color: var(--muted); }
+.search-container .search-box button{
+  background: linear-gradient(90deg, var(--accent, #2563eb), var(--accent-2, #0ea5e9));
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  margin-left: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.12);
+  transition: transform .16s ease, box-shadow .16s ease, opacity .12s ease;
+}
+.search-container .search-box button:hover{ transform: translateY(-2px); }
+
+/* Clear button (neutral style) */
+#clearBtn{
+  background: transparent;
+  border: 1px solid rgba(15,23,42,0.06);
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--muted, #6b7280);
+  cursor: pointer;
+}
+
+#clearBtn:hover{ background: rgba(0,0,0,0.03); transform: translateY(-1px); }
+.hero{
+  max-width: 1200px;                /* constrained hero width */
+  margin: 18px auto 28px auto;
+  border-radius: 12px;
+  padding: 36px 28px;              /* comfortable padding for hero */
+  display: flex;
+  flex-direction: column;           /* stack title, paragraph, CTA */
+  gap: 12px;
+  align-items: flex-start;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.04);
+  background: linear-gradient(180deg, rgba(215, 233, 236, 0.9), rgba(207, 230, 230, 0.9));
+}
+.hero h1{
+  margin: 0 0 8px 0;
+  font-size: 28px;                 /* clear, prominent heading */
+  color: #0b3a66;
+  line-height: 1.05;
+}
+.hero p{
+  margin: 0 0 6px 0;
+  color: #123;
+  font-size: 15px;
+  max-width: 1000px;
+}
+.hero button{
+  display: inline-block;
+  margin-top: 8px;
+  background: linear-gradient(90deg,var(--accent, #2563eb),var(--accent-2, #0ea5e9));
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(37,99,235,0.12);
+}
+.hero button:hover{ transform: translateY(-3px); }
+
+@media (max-width:800px){
+    .job-oppotunity{ flex-direction:column; align-items:flex-start; padding:18px; min-height: auto; }
+    .job-oppotunity button{ margin-left:0; width:100%; }
+}
+
+/* Job grid: 3 columns on md+, 2 on sm, 1 on xs */
+.job-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.job {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.07);
+  padding: 1rem;
+  border-radius: .5rem;
+  box-shadow: 0 .125rem .25rem rgba(0,0,0,0.03);
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.job .card-title {
+  font-size: 1.05rem;
+  margin-bottom: .4rem;
+  font-weight: 600;
+}
+
+.job .text,
+.job .card-text {
+  color: #6c757d;
+  margin-bottom: .5rem;
+}
+
+/* View Job button alignment */
+.job .stretched-link,
+.job a.btn {
+  align-self: start;
+}
+
+/* Pagination */
+#pagination {
+  display: flex;
+  gap: .5rem;
+  justify-content: center;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+#pagination button {
+  border: 1px solid rgba(0,0,0,0.08);
+  background: #fff;
+  padding: .35rem .6rem;
+  border-radius: .375rem;
+  cursor: pointer;
+}
+
+#pagination button.active,
+#pagination button:hover {
+  background: #007bff;
+  color: #fff;
+  border-color: #007bff;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 991.98px) {
+  .job-container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 575.98px) {
+  .job-container { grid-template-columns: 1fr; }
+}
+
+/* small helper */
+.no-jobs {
+  text-align: center;
+  color: #6c757d;
+  padding: 1rem 0;
+}
